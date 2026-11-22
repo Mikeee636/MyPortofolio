@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PROJECTS } from "../../data/projects";
-import SpideyCosmicBackground from "../../components/SpideyCosmicBackground";
+import { useMichaelMusic, useMichaelTheme } from "../../context/MichaelContext";
 
 export default function ProjectDetailPage({
   params,
@@ -25,6 +25,8 @@ export default function ProjectDetailPage({
   );
 
   const [activePreview, setActivePreview] = useState<number>(0);
+  const { night, toggle: toggleTheme } = useMichaelTheme();
+  const { playing, togglePlay } = useMichaelMusic();
 
   if (!project) {
     notFound();
@@ -41,41 +43,42 @@ export default function ProjectDetailPage({
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#050510] text-white">
-      {/* Background Kosmik Portofolio */}
-      <SpideyCosmicBackground />
-
-      {/* Ambient Crimson Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[860px] rounded-full bg-red-600/20 blur-[150px]"
-      />
-
+    <div
+      className="min-h-screen w-full overflow-x-clip transition-colors duration-300"
+      style={{
+        background: night ? "#111c36" : "#fff9f1",
+        color: night ? "#fff9f1" : "#17201c",
+      }}
+    >
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050510]/80 backdrop-blur-md">
+      <header
+        className="sticky top-0 z-40 border-b backdrop-blur-md"
+        style={{
+          borderColor: night ? "rgba(255,255,255,0.1)" : "rgba(23,32,28,0.12)",
+          background: night ? "rgba(17,28,54,0.88)" : "rgba(255,249,241,0.88)",
+        }}
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link
-            href="/#project-showcase"
-            data-web-hover="true"
-            className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-xs font-bold tracking-wider text-white uppercase ring-1 ring-white/15 transition hover:bg-red-600"
+            href="/#work"
+            className="inline-flex items-center gap-2.5 rounded-full border border-current/20 px-4 py-2 font-jetbrains-mono text-xs tracking-wider uppercase transition hover:bg-[#fc9073] hover:text-[#17201c]"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Kembali ke Showcase</span>
+            <span>Back to Projects</span>
           </Link>
 
-          {/* Navigasi Cepat Antar Project */}
-          <div className="hidden items-center gap-1.5 rounded-full bg-white/5 p-1 ring-1 ring-white/10 sm:flex">
+          {/* Quick Project Switcher */}
+          <div className="hidden items-center gap-1.5 rounded-full border border-current/15 p-1 sm:flex">
             {PROJECTS.map((item) => {
               const isCurrent = item.slug === project.slug;
               return (
                 <Link
                   key={item.id}
                   href={`/projects/${item.slug}`}
-                  data-web-hover="true"
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold tracking-wider uppercase transition ${
+                  className={`rounded-full px-3.5 py-1 font-jetbrains-mono text-xs tracking-wider uppercase transition ${
                     isCurrent
-                      ? "bg-red-600 text-white shadow-[0_0_16px_rgba(220,38,38,0.6)]"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-[#fc9073] font-medium text-[#17201c]"
+                      : "opacity-65 hover:opacity-100"
                   }`}
                 >
                   {item.title}
@@ -84,60 +87,75 @@ export default function ProjectDetailPage({
             })}
           </div>
 
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-web-hover="true"
-            className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(220,38,38,0.5)] transition hover:bg-red-500"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="currentColor"
-              aria-hidden="true"
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label="Play music"
+              title="About You — The 1975"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-current/20 text-sm transition hover:scale-105"
             >
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            <span>Github</span>
-          </a>
+              {playing ? "Ⅱ" : "♪"}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle day / night theme"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-current/20 text-sm transition hover:scale-105"
+            >
+              {night ? "☾" : "☼"}
+            </button>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#17201c] px-4 py-2 font-jetbrains-mono text-xs tracking-wider text-[#fff9f1] uppercase transition hover:opacity-90"
+              style={
+                night
+                  ? { background: "#ffda3f", color: "#17201c" }
+                  : undefined
+              }
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>Github</span>
+            </a>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="relative z-20 mx-auto max-w-6xl px-6 py-12 sm:py-16">
-        {/* Project Title & Hero Info */}
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
+      <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-current/15 pb-8 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2.5">
-              <span className="h-[2px] w-8 bg-red-500" />
-              <span
-                style={{ fontFamily: "'Oswald', sans-serif" }}
-                className="text-xs font-semibold tracking-[0.3em] text-red-400 uppercase"
-              >
+            <div className="mb-3 inline-flex items-center gap-2.5 font-jetbrains-mono text-xs tracking-widest uppercase opacity-75">
+              <span className="h-2 w-2 rounded-full bg-[#fc9073]" />
+              <span>
                 {project.year} {"//"} {project.subtitle}
               </span>
             </div>
 
-            <h1
-              style={{ fontFamily: "'Oswald', sans-serif" }}
-              className="text-4xl font-extrabold tracking-wide text-white uppercase sm:text-6xl"
-            >
+            <h1 className="font-serif-display text-5xl tracking-tight sm:text-7xl">
               {project.title}
             </h1>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed opacity-85 sm:text-base">
               {project.description}
             </p>
           </div>
 
-          {/* Tech Stack Pills */}
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-xl bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur-sm"
+                className="rounded-full border border-current/20 px-3.5 py-1.5 font-jetbrains-mono text-xs"
               >
                 {tag}
               </span>
@@ -145,29 +163,27 @@ export default function ProjectDetailPage({
           </div>
         </div>
 
-        {/* Main Interactive Browser Website Preview */}
+        {/* Full-Resolution Browser Preview Window */}
         <div className="mb-12">
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-zinc-950/90 shadow-[0_25px_90px_-15px_rgba(220,38,38,0.35)]">
-            {/* Browser Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-zinc-900/90 px-5 py-3">
+          <div className="overflow-hidden rounded-3xl border border-current/15 bg-[#0c1528] text-[#fff9f1] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#111c36] px-5 py-3">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-red-500/80" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                <span className="h-3 w-3 rounded-full bg-[#fc9073]" />
+                <span className="h-3 w-3 rounded-full bg-[#ffda3f]" />
+                <span className="h-3 w-3 rounded-full bg-[#8b9d82]" />
               </div>
 
-              <div className="flex items-center gap-2 rounded-lg bg-black/60 px-4 py-1 text-xs font-medium text-zinc-300 ring-1 ring-white/10">
-                <Globe className="h-3.5 w-3.5 text-red-400" />
+              <div className="flex items-center gap-2 rounded-full bg-black/30 px-4 py-1 font-jetbrains-mono text-xs text-white/80">
+                <Globe className="h-3.5 w-3.5 text-[#fc9073]" />
                 <span>https://{project.previewDomain}</span>
               </div>
 
-              <div className="text-xs font-semibold text-zinc-400">
+              <div className="font-jetbrains-mono text-xs text-white/70">
                 {activePreview + 1} / {totalPreviews}
               </div>
             </div>
 
-            {/* Gambar Preview Website Utama — Full Resolusi Tanpa Terpotong */}
-            <div className="relative w-full overflow-hidden bg-zinc-950">
+            <div className="relative w-full overflow-hidden bg-[#0a0f1d]">
               <img
                 src={project.previewImages[activePreview].url}
                 alt={project.previewImages[activePreview].caption}
@@ -175,13 +191,12 @@ export default function ProjectDetailPage({
               />
             </div>
 
-            {/* Caption & Navigasi Bar di Bawah Gambar (Tidak Menutupi Gambar) */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-zinc-900/95 px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#111c36] px-6 py-4">
               <div>
-                <span className="text-[11px] font-bold tracking-widest text-red-400 uppercase">
+                <span className="font-jetbrains-mono text-[10px] tracking-widest text-[#fc9073] uppercase">
                   Preview {activePreview + 1} dari {totalPreviews}
                 </span>
-                <p className="mt-0.5 text-sm font-semibold text-white sm:text-base">
+                <p className="mt-0.5 text-sm font-medium text-white sm:text-base">
                   {project.previewImages[activePreview].caption}
                 </p>
               </div>
@@ -190,14 +205,14 @@ export default function ProjectDetailPage({
                 <button
                   onClick={handlePrev}
                   aria-label="Gambar Sebelumnya"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-red-600"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-[#fc9073] hover:text-[#17201c]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   onClick={handleNext}
                   aria-label="Gambar Selanjutnya"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-red-600"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-[#fc9073] hover:text-[#17201c]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -205,7 +220,6 @@ export default function ProjectDetailPage({
             </div>
           </div>
 
-          {/* Thumbnail Selector untuk Beberapa Gambar Preview Website */}
           <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {project.previewImages.map((img, idx) => {
               const isSelected = idx === activePreview;
@@ -213,23 +227,22 @@ export default function ProjectDetailPage({
                 <button
                   key={idx}
                   onClick={() => setActivePreview(idx)}
-                  data-web-hover="true"
                   className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 ${
                     isSelected
-                      ? "border-red-500 ring-2 ring-red-500/50 scale-[1.02]"
-                      : "border-white/10 opacity-75 hover:border-white/30 hover:opacity-100"
+                      ? "border-[#fc9073] ring-2 ring-[#fc9073]/50 scale-[1.02]"
+                      : "border-current/15 opacity-75 hover:opacity-100"
                   }`}
                 >
-                  <div className="w-full overflow-hidden bg-zinc-950">
+                  <div className="w-full overflow-hidden bg-[#0c1528]">
                     <img
                       src={img.url}
                       alt={img.caption}
                       className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
-                  <div className="border-t border-white/10 bg-zinc-950/95 p-2.5">
-                    <p className="truncate text-xs font-medium text-zinc-200">
-                      {idx + 1}. {img.caption}
+                  <div className="border-t border-current/10 p-2.5">
+                    <p className="truncate font-jetbrains-mono text-[11px]">
+                      0{idx + 1}. {img.caption}
                     </p>
                   </div>
                 </button>
@@ -238,22 +251,27 @@ export default function ProjectDetailPage({
           </div>
         </div>
 
-        {/* Detail Deskripsi & Fitur Utama */}
-        <div className="space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md sm:p-8">
+        {/* Detail Description & Features */}
+        <div
+          className="space-y-8 rounded-3xl border border-current/15 p-6 sm:p-10"
+          style={{
+            background: night
+              ? "rgba(255,255,255,0.03)"
+              : "rgba(238,232,210,0.35)",
+          }}
+        >
           <div>
-            <h2
-              style={{ fontFamily: "'Oswald', sans-serif" }}
-              className="text-2xl font-bold tracking-wide text-white uppercase"
-            >
-              Tentang Project <span className="text-red-500">{project.title}</span>
+            <h2 className="font-serif-display text-3xl">
+              Tentang Proyek{" "}
+              <span className="text-[#fc9073]">{project.title}</span>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed opacity-85 sm:text-base">
               {project.longDescription}
             </p>
           </div>
 
           <div>
-            <div className="mb-4 flex items-center gap-2 text-xs font-bold tracking-widest text-red-400 uppercase">
+            <div className="mb-4 flex items-center gap-2 font-jetbrains-mono text-xs tracking-widest text-[#fc9073] uppercase">
               <Sparkles className="h-4 w-4" />
               <span>Fitur Unggulan</span>
             </div>
@@ -261,9 +279,14 @@ export default function ProjectDetailPage({
               {project.features.map((feat, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/40 p-4 text-sm text-zinc-200"
+                  className="flex items-start gap-3 rounded-2xl border border-current/12 p-4 text-sm"
+                  style={{
+                    background: night
+                      ? "rgba(0,0,0,0.25)"
+                      : "rgba(255,249,241,0.8)",
+                  }}
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#fc9073]" />
                   <span>{feat}</span>
                 </li>
               ))}
@@ -274,4 +297,3 @@ export default function ProjectDetailPage({
     </div>
   );
 }
-
