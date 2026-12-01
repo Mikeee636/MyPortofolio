@@ -39,7 +39,7 @@ export default function ProjectDetailPage({
   };
 
   return (
-    <main className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:pt-36">
+    <main className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pb-20 md:pt-36">
       <div className="grid w-full grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.88fr)] lg:gap-14">
         {/* Left Column: Framed Screenshot Carousel (top-aligned & sticky) */}
         <motion.div
@@ -75,17 +75,17 @@ export default function ProjectDetailPage({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous image"
-                  className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-all duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 hover:bg-black/80 active:scale-90"
+                  className="absolute left-1.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-all duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 hover:bg-black/80 active:scale-90 sm:left-2 sm:h-10 sm:w-10"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
                 </button>
                 <button
                   type="button"
                   onClick={handleNext}
                   aria-label="Next image"
-                  className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-all duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 hover:bg-black/80 active:scale-90"
+                  className="absolute right-1.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-all duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 hover:bg-black/80 active:scale-90 sm:right-2 sm:h-10 sm:w-10"
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
                 </button>
               </>
             )}

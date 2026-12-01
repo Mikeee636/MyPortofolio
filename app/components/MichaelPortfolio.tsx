@@ -804,7 +804,7 @@ export default function MichaelPortfolio() {
         </div>
 
         {/* ==================== iPHONE SPOTIFY DYNAMIC ISLAND / NAV PILL ==================== */}
-        <div ref={islandRef} className="relative flex flex-col items-center">
+        <div ref={islandRef} className="relative hidden flex-col items-center md:flex">
           <div
             onClick={() => {
               if (collapsed) setIslandExpanded((prev) => !prev);
@@ -1278,7 +1278,6 @@ export default function MichaelPortfolio() {
             <span>
               <small>01</small>About Me
             </span>
-            <span aria-hidden="true">↗</span>
           </a>
           <a
             href="#certificates"
@@ -1287,7 +1286,6 @@ export default function MichaelPortfolio() {
             <span>
               <small>02</small>Certificate
             </span>
-            <span aria-hidden="true">↗</span>
           </a>
           <a
             href="#work"
@@ -1296,7 +1294,6 @@ export default function MichaelPortfolio() {
             <span>
               <small>03</small>Project
             </span>
-            <span aria-hidden="true">↗</span>
           </a>
           <a
             href="#contact"
@@ -1305,15 +1302,8 @@ export default function MichaelPortfolio() {
             <span>
               <small>04</small>Let’s talk
             </span>
-            <span aria-hidden="true">↗</span>
           </a>
         </nav>
-        <div className="mobile-menu-footer">
-          <span>
-            <i /> Available for work
-          </span>
-          <span>UNTAR · SEM 5 · IPK 3.30/4.00</span>
-        </div>
       </dialog>
 
       {/* ==================== HERO SECTION ==================== */}

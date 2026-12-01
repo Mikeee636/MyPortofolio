@@ -2533,7 +2533,8 @@ body:has(.lab-dialog[open]) {
   }
 
   .project-preview {
-    height: 355px;
+    height: auto;
+    aspect-ratio: 3 / 2;
   }
 
   .project-preview-top {

@@ -33,7 +33,7 @@ export default function CertificateDetailPage({
     CERTIFICATES_DATA[(currentIndex + 1) % CERTIFICATES_DATA.length];
 
   return (
-    <main className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 pb-14 pt-32 sm:pt-36">
+    <main className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 pb-12 pt-24 sm:px-6 sm:pb-14 md:pt-36">
       <motion.div
         initial={!reduced ? { opacity: 0, y: 20, scale: 0.97 } : false}
         animate={{ opacity: 1, y: 0, scale: 1 }}
