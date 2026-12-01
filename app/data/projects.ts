@@ -1,4 +1,4 @@
-export interface PreviewScreenshot {
+export interface ProjectPreviewImage {
   url: string;
   caption: string;
 }
@@ -14,7 +14,7 @@ export interface ProjectItem {
   features: string[];
   image: string;
   previewDomain: string;
-  previewImages: PreviewScreenshot[];
+  previewImages: ProjectPreviewImage[];
   tags: string[];
   repoUrl: string;
 }
@@ -22,47 +22,66 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 1,
-    slug: "dapute",
-    title: "Dapute",
+    slug: "popmart",
+    title: "POP MART",
     year: "2025–2026",
-    subtitle: "Artisan Bakery & Hampers E-Commerce",
+    subtitle: "Web Prototype (popmart.id)",
     description:
-      "Platform e-commerce kue kering & hampers artisan berdesain Forest Brutalist dengan integrasi pembayaran Midtrans Snap, kalkulasi ongkir otomatis Biteship API, serta dashboard operasional toko.",
+      "An e-commerce web prototype inspired by popmart.id (React, Vite, Tailwind CSS), tested directly with POP MART store staff and store managers who praised its engaging design and intuitive flow.",
     longDescription:
-      "Dapute adalah aplikasi e-commerce full-stack untuk brand kue kering & panggangan artisan made-to-order yang menangani seluruh perjalanan pelanggan dalam satu alur terpadu—mulai dari eksplorasi katalog koleksi signature, manajemen keranjang belanja real-time dengan penguncian snapshot harga, kalkulasi tarif pengiriman reguler maupun instan otomatis via Biteship API, hingga pembayaran online multi-channel melalui Midtrans Snap. Dibangun di atas Laravel 13 dan Livewire 3 dengan pola arsitektur Action Pattern (satu class = satu use case bisnis) serta identitas visual Forest Brutalist (#012d1d & #b9d94c), Dapute juga menyediakan dashboard operasional untuk Owner dan Admin Logistik termasuk manajemen antrean pesanan (Order Queue), pemrosesan webhook idempotent dengan row-locking database, serta ekspor laporan keuangan bulanan ke PDF dan Excel.",
+      "POP MART Web Prototype is an unofficial reimagined web shopping experience inspired by popmart.id, built with React, Vite, and Tailwind CSS. It brings together two tailored experiences in one unified flow: a mobile-first storefront for Customers (featuring IP character highlights, Blind Box & Figures category filters, wishlists, and a Shopping Bag with promo codes) and a desktop Admin Console for monitoring sales analytics, managing 24+ product series, users, orders, and IP character master data. This prototype was also tested directly with POP MART store staff and store managers, receiving positive feedback on its polished look and engaging user experience.",
     features: [
-      "Katalog produk dinamis & keranjang belanja real-time berbasis Livewire 3 (CartDrawer) dengan penguncian snapshot harga",
-      "Checkout terintegrasi Biteship API untuk estimasi ongkos kirim otomatis (reguler & instan), request pickup, serta pelacakan pengiriman",
-      "Pembayaran online multi-channel via Midtrans Snap dengan verifikasi signature & pemrosesan webhook idempotent (lockForUpdate)",
-      "Halaman Transaction Ledger (Order History) interaktif dengan fitur Track Package, Order Pulse, konfirmasi terima, & pembatalan pesanan",
-      "Dashboard operasional Owner & Admin berbasis RBAC (Spatie Permission) dengan Order Queue dan ekspor laporan keuangan bulanan PDF/Excel",
-      "Arsitektur bersih Action Pattern (Laravel 13) berpadu sistem desain Forest Brutalist yang tegas, kontras tinggi, dan responsif",
+      "Multi-role Customer & Admin authentication with responsive layouts across mobile and desktop",
+      "Customer Mobile Store: Featured Highlights, category filters (Blind Box, Figures, Vinyl Plush), wishlist, and Shopping Bag with promo code support",
+      "Admin Overview Dashboard: Revenue & sales trend charts and IP character share distribution (Hirono, Molly, Skullpanda, The Monsters)",
+      "Full product catalog management (24+ series), IP character master data, user & collector management, and order & transaction tracking",
     ],
-    image: "/assets/projects/dapute/dapute-card-cover.jpg",
-    previewDomain: "dapute.com",
+    image: "/assets/projects/popmart/popmart-admin-dashboard.jpg",
+    previewDomain: "popmart-store.vercel.app",
     previewImages: [
       {
-        url: "/assets/projects/dapute/dapute-cover.png",
-        caption: "Katalog Koleksi 'Dapute Signature' & Filter Produk Hampers Artisan",
+        url: "/assets/projects/popmart/popmart-login.jpg",
+        caption: "Customer Mobile — Multi-Role Login Screen",
       },
       {
-        url: "/assets/projects/dapute/dapute-orders.png",
-        caption: "Transaction Ledger — Riwayat Pesanan, Order Pulse & Pelacakan Paket",
+        url: "/assets/projects/popmart/popmart-home.jpg",
+        caption: "Customer Mobile — Featured Highlights & IP Characters Home",
       },
       {
-        url: "/assets/projects/dapute/dapute-checkout.png",
-        caption: "Shipping Details — Pilih Kurir Biteship, Alamat & Order Blueprint",
+        url: "/assets/projects/popmart/popmart-catalog.jpg",
+        caption: "Customer Mobile — Category Catalog (Blind Box, Figures & Vinyl Plush)",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-cart.png",
+        caption: "Customer Mobile — Shopping Bag, Promo Code & Checkout Summary",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-login.jpg",
+        caption: "Admin Desktop — POP MART Portal Login",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-dashboard.jpg",
+        caption: "Admin Desktop — Overview Dashboard, Sales Trends & IP Character Share",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-products.png",
+        caption: "Admin Desktop — Product Catalog & Warehouse Stock Management",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-orders.png",
+        caption: "Admin Desktop — Order & Transaction Status Management",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-users.png",
+        caption: "Admin Desktop — User & Collector Management",
+      },
+      {
+        url: "/assets/projects/popmart/popmart-admin-ip.png",
+        caption: "Admin Desktop — Master Categories & IP Characters",
       },
     ],
-    tags: [
-      "Laravel 13",
-      "Livewire 3",
-      "Tailwind CSS 4",
-      "Supabase (PostgreSQL)",
-      "Midtrans Snap",
-      "Biteship API",
-    ],
-    repoUrl: "https://github.com/Llorente14/Dapute.git",
+    tags: ["React", "Vite", "Tailwind CSS", "Web Prototype"],
+    repoUrl: "https://github.com/Mikeee636/POPMART.git",
   },
   {
     id: 2,
@@ -71,16 +90,16 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025–2026",
     subtitle: "Footwear Archive & E-Commerce",
     description:
-      "Platform e-commerce sneaker & footwear bergaya minimalis monokrom dengan katalog interaktif, autentikasi JWT berjenjang, serta konsol admin real-time untuk inventaris dan analitik penjualan.",
+      "A minimalist monochrome sneaker & footwear e-commerce platform featuring an interactive catalog, tiered JWT authentication, and a real-time admin console for inventory and sales analytics.",
     longDescription:
-      "Flexy adalah platform e-commerce sepatu kurasi (Curated Footwear Archive) yang memadukan estetika monokrom minimalis dengan sistem manajemen toko berskala penuh. Pelanggan dapat menjelajahi koleksi sepatu berdasarkan kategori, gender, brand, maupun rentang harga, memilih ukuran EU secara real-time, dan mengelola Shopping Bag beserta kupon promo. Di sisi operasional, Flexy menyediakan Admin Dashboard Console terintegrasi database MongoDB real-time untuk memantau metrik penjualan, mengelola produk, serta mengontrol stok per SKU lengkap dengan peringatan stok menipis (low-stock alert) dan riwayat audit inventaris.",
+      "Flexy is a curated footwear archive and e-commerce platform blending minimalist monochrome aesthetics with full-scale store operations. Customers can browse sneakers by category, gender, brand, and price range, pick EU sizes in real time, and manage their Shopping Bag with promo coupons. On the operations side, Flexy provides a real-time MongoDB-backed Admin Dashboard Console to monitor revenue metrics, manage products, and track stock per SKU complete with low-stock alert thresholds and inventory audit history.",
     features: [
-      "Eksplorasi katalog sepatu multi-filter (kategori, gender, rentang harga, brand) & pemilihan ukuran EU real-time",
-      "Shopping Bag interaktif dengan kalkulasi ringkasan pesanan otomatis dan dukungan kode kupon promosi",
-      "Autentikasi pengguna & member access aman dengan proteksi sesi JWT berjenjang (Tiered JWT Protection)",
-      "Admin Dashboard Console real-time untuk ringkasan metrik pendapatan, total pesanan, dan tren penjualan",
-      "Manajemen inventaris & kontrol stok per ukuran SKU dilengkapi batas peringatan stok minimum (Alert Threshold) & log audit",
-      "Manajemen katalog produk lengkap (CRUD produk, pengaturan harga ritel, serta toggle status aktif/nonaktif di toko)",
+      "Multi-filter footwear catalog exploration (category, gender, price range, brand) & real-time EU size selection",
+      "Interactive Shopping Bag with automatic order summary calculation and promo coupon support",
+      "Secure user & member access authentication protected by Tiered JWT sessions",
+      "Real-time Admin Dashboard Console for revenue metrics, total orders, and sales trends",
+      "SKU-level inventory & stock control with minimum Alert Thresholds & audit history logs",
+      "Complete product catalog CRUD (retail pricing, active/inactive store visibility toggles)",
     ],
     image: "/assets/projects/flexy/flexy-card-cover.jpg",
     previewDomain: "flexy-footwear.vercel.app",
@@ -91,31 +110,31 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         url: "/assets/projects/flexy/flexy-catalog.png",
-        caption: "Katalog Sepatu Lengkap dengan Filter Kategori, Gender, Harga & Brand",
+        caption: "Full Footwear Catalog with Category, Gender, Price & Brand Filters",
       },
       {
         url: "/assets/projects/flexy/flexy-product.png",
-        caption: "Halaman Detail Produk, Galeri Sudut Sepatu & Pemilihan Ukuran (EU Size)",
+        caption: "Product Detail Page, Multi-Angle Gallery & EU Size Selector",
       },
       {
         url: "/assets/projects/flexy/flexy-cart.png",
-        caption: "Shopping Bag, Ringkasan Pesanan & Fitur Kupon Promosi",
+        caption: "Shopping Bag, Order Summary & Promo Coupon Support",
       },
       {
         url: "/assets/projects/flexy/flexy-auth.png",
-        caption: "Halaman Member Access & Login dengan Proteksi JWT Berjenjang",
+        caption: "Member Access & Login Page with Tiered JWT Protection",
       },
       {
         url: "/assets/projects/flexy/flexy-admin.png",
-        caption: "Admin Dashboard Console — Ringkasan Metrik & Analitik Penjualan",
+        caption: "Admin Dashboard Console — Metrics Summary & Sales Analytics",
       },
       {
         url: "/assets/projects/flexy/flexy-stock.png",
-        caption: "Inventory & Stock Control — Pemantauan SKU, Alert Threshold & Audit History",
+        caption: "Inventory & Stock Control — SKU Monitoring, Alert Thresholds & Audit History",
       },
       {
         url: "/assets/projects/flexy/flexy-manage.png",
-        caption: "Catalog & Product Management — Kelola Produk, Harga & Status Toko",
+        caption: "Catalog & Product Management — Manage Products, Pricing & Store Status",
       },
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "JWT Auth"],
@@ -128,42 +147,86 @@ export const PROJECTS: ProjectItem[] = [
     year: "2025–2026",
     subtitle: "Smart POS & Retail System",
     description:
-      "Sistem kasir pintar (Point of Sale) dan manajemen ritel terpadu dengan pemindaian QR/Barcode via webcam secara langsung, multi-metode pembayaran, serta laporan transaksi dan stok real-time.",
+      "A smart Point of Sale (POS) and integrated retail management system featuring live webcam QR/Barcode scanning, multi-payment support, and real-time transaction and stock reporting.",
     longDescription:
-      "Pay&Go adalah aplikasi Point of Sale (POS) dan sistem manajemen operasional toko ritel modern yang dirancang untuk mempercepat transaksi kasir sekaligus memudahkan pengawasan inventaris oleh administrator. Dilengkapi pemindai QR/Barcode real-time menggunakan kamera/webcam langsung di layar kasir, kalkulasi PPN (VAT 11%) serta kembalian otomatis, dukungan pembayaran Cash, QRIS, maupun Debit, hingga manajemen produk, kategori, karyawan, dan laporan penjualan menyeluruh.",
+      "Pay&Go is a modern Point of Sale (POS) and retail store operations system designed to speed up cashier checkout while simplifying inventory oversight for administrators. It includes real-time QR/Barcode scanning directly via webcam on the cashier screen, automatic 11% VAT and change calculation, support for Cash, QRIS, and Debit payments, as well as product, category, staff, and comprehensive sales reporting.",
     features: [
-      "Menu Transaksi Kasir (POS) dengan pemindaian kode QR/Barcode produk secara real-time melalui Webcam aktif",
-      "Keranjang belanja kasir otomatis dengan perhitungan diskon, PPN (VAT 11%), nominal uang diterima, dan kembalian instan",
-      "Dukungan metode pembayaran lengkap (Cash, QRIS, Debit), fitur buka laci kasir (Cash Drawer), & cetak struk",
-      "Dashboard Summary Administrator untuk memantau Total Revenue, jumlah transaksi, unit terjual, dan produk terlaris",
-      "Manajemen inventaris produk, kode barcode, kategori barang, stok, serta pengelolaan akun karyawan/kasir",
-      "Riwayat transaksi lengkap (Transaction History) dengan pencarian nomor invoice, filter metode bayar, dan laporan penjualan",
+      "Cashier POS transaction menu with real-time QR/Barcode product scanning via active webcam",
+      "Automatic cashier cart with discount calculation, 11% VAT, tendered amount, and instant change",
+      "Full payment method support (Cash, QRIS, Debit), Cash Drawer trigger, & receipt printing",
+      "Administrator Dashboard Summary tracking Total Revenue, transaction counts, units sold, and top-selling items",
+      "Product inventory, barcode, category, stock, and cashier/staff account management",
+      "Complete Transaction History with invoice search, payment method filters, and sales reports",
     ],
     image: "/assets/projects/payngo/payngo-card-cover.jpg",
     previewDomain: "payngo-pos.vercel.app",
     previewImages: [
       {
         url: "/assets/projects/payngo/payngo-cover.png",
-        caption: "Halaman Login Kasir & Administrator Pay&Go Retail System",
+        caption: "Cashier & Administrator Login — Pay&Go Retail System",
       },
       {
         url: "/assets/projects/payngo/payngo-pos-scanner.png",
-        caption: "Menu Kasir (POS) — Keranjang Belanja, Pemindai QR Webcam Aktif & Pembayaran",
+        caption: "Cashier Menu (POS) — Cart, Active Webcam QR Scanner & Payment",
       },
       {
         url: "/assets/projects/payngo/payngo-dashboard.png",
-        caption: "Dashboard Summary Admin — Ringkasan Pendapatan, Transaksi Baru & Produk Terlaris",
+        caption: "Admin Summary Dashboard — Revenue, Recent Transactions & Top Products",
       },
       {
         url: "/assets/projects/payngo/payngo-products.png",
-        caption: "Manage Products — Tabel Inventaris Produk, Kode Barcode, Stok & Kategori",
+        caption: "Manage Products — Inventory Table, Barcodes, Stock & Categories",
       },
       {
         url: "/assets/projects/payngo/payngo-history.png",
-        caption: "Transaction History — Riwayat Pembelian Pelanggan & Pencarian Invoice",
+        caption: "Transaction History — Customer Purchase Records & Invoice Search",
       },
     ],
     tags: ["Laravel", "PHP", "JavaScript", "Tailwind CSS", "QR/Barcode Scanner"],
     repoUrl: "https://github.com/Mikeee636/Pay-Go.git",
+  },
+  {
+    id: 4,
+    slug: "dapute",
+    title: "Dapute",
+    year: "2025–2026",
+    subtitle: "Artisan Bakery & Hampers E-Commerce",
+    description:
+      "A Forest Brutalist artisan pastry & hampers e-commerce platform with Midtrans Snap payment integration, automated Biteship API shipping calculation, and a store operations dashboard.",
+    longDescription:
+      "Dapute is a full-stack e-commerce application for a made-to-order artisan pastry & bakery brand handling the entire customer journey in one unified flow—from exploring the signature collection catalog and managing a real-time shopping cart with price-snapshot locking, to automated regular and instant shipping rate calculation via Biteship API and multi-channel online payments through Midtrans Snap. Built on Laravel 13 and Livewire 3 using the Action Pattern architecture (one class per business use case) paired with a Forest Brutalist visual identity, Dapute also provides an operations dashboard for Owners and Logistics Admins including Order Queue management, idempotent webhook processing with database row-locking, and monthly financial report exports to PDF and Excel.",
+    features: [
+      "Dynamic product catalog & real-time Livewire 3 shopping cart (CartDrawer) with price-snapshot locking",
+      "Biteship API checkout integration for automated regular & instant shipping quotes, pickup requests, and live tracking",
+      "Multi-channel online payments via Midtrans Snap with signature verification & idempotent webhook processing (lockForUpdate)",
+      "Interactive Transaction Ledger (Order History) with Track Package, Order Pulse, delivery confirmation, & order cancellation",
+      "RBAC-protected Owner & Admin operations dashboard (Spatie Permission) with Order Queue and monthly PDF/Excel financial exports",
+      "Clean Action Pattern architecture (Laravel 13) paired with a bold, high-contrast, responsive Forest Brutalist design system",
+    ],
+    image: "/assets/projects/dapute/dapute-card-cover.jpg",
+    previewDomain: "dapute.com",
+    previewImages: [
+      {
+        url: "/assets/projects/dapute/dapute-cover.png",
+        caption: "'Dapute Signature' Collection Catalog & Artisan Hampers Filter",
+      },
+      {
+        url: "/assets/projects/dapute/dapute-orders.png",
+        caption: "Transaction Ledger — Order History, Order Pulse & Package Tracking",
+      },
+      {
+        url: "/assets/projects/dapute/dapute-checkout.png",
+        caption: "Shipping Details — Biteship Courier Selection, Address & Order Blueprint",
+      },
+    ],
+    tags: [
+      "Laravel 13",
+      "Livewire 3",
+      "Tailwind CSS 4",
+      "Supabase (PostgreSQL)",
+      "Midtrans Snap",
+      "Biteship API",
+    ],
+    repoUrl: "https://github.com/Llorente14/Dapute.git",
   },
 ];

@@ -93,7 +93,47 @@ export function useMichaelReducedMotion() {
   );
 }
 
-/* ---------------- Music Context (About You - The 1975 + Volume) ---------------- */
+/* ---------------- Music Context (blue - yung kai via YouTube IFrame API) ---------------- */
+const YT_VIDEO_ID = "IpFX2vq8HKw";
+
+interface YTPlayer {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
+  setVolume: (volume: number) => void;
+  mute: () => void;
+  unMute: () => void;
+  getDuration: () => number;
+  getCurrentTime: () => number;
+  getPlayerState: () => number;
+  destroy: () => void;
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        el: HTMLElement,
+        opts: {
+          videoId: string;
+          playerVars?: Record<string, string | number>;
+          events?: {
+            onReady?: (e: { target: YTPlayer }) => void;
+            onStateChange?: (e: { data: number; target: YTPlayer }) => void;
+            onError?: () => void;
+          };
+        }
+      ) => YTPlayer;
+      PlayerState: {
+        ENDED: number;
+        PLAYING: number;
+        PAUSED: number;
+      };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
 interface MusicContextValue {
   playing: boolean;
   pct: number;
@@ -114,41 +154,147 @@ export function MichaelMusicProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ytContainerRef = useRef<HTMLDivElement | null>(null);
+  const playerRef = useRef<YTPlayer | null>(null);
+  const readyRef = useRef(false);
+  const pendingPlayRef = useRef(false);
+
   const [playing, setPlaying] = useState(false);
   const [pct, setPct] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolumeState] = useState(0.05);
+  const [duration, setDuration] = useState(214);
+  const [volume, setVolumeState] = useState(0.1);
   const [muted, setMuted] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = volume;
-      audioRef.current.muted = muted;
+    let destroyed = false;
+
+    const initPlayer = () => {
+      if (destroyed || !ytContainerRef.current || !window.YT?.Player) return;
+      if (playerRef.current) return;
+
+      playerRef.current = new window.YT.Player(ytContainerRef.current, {
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+        },
+        events: {
+          onReady: (e) => {
+            if (destroyed) return;
+            readyRef.current = true;
+            e.target.setVolume(Math.round(volume * 100));
+            if (muted) e.target.mute();
+            else e.target.unMute();
+            const dur = e.target.getDuration();
+            if (dur > 0) setDuration(dur);
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              setError("");
+              e.target.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            if (destroyed) return;
+            const YTState = window.YT?.PlayerState;
+            if (!YTState) return;
+            if (e.data === YTState.PLAYING) {
+              setPlaying(true);
+              setError("");
+              const dur = e.target.getDuration();
+              if (dur > 0) setDuration(dur);
+            } else if (e.data === YTState.PAUSED) {
+              setPlaying(false);
+            } else if (e.data === YTState.ENDED) {
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          },
+          onError: () => {
+            if (destroyed) return;
+            setPlaying(false);
+            setError("Failed to play audio from YouTube.");
+          },
+        },
+      });
+    };
+
+    if (window.YT?.Player) {
+      initPlayer();
+    } else {
+      const prevCallback = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prevCallback?.();
+        initPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
     }
+
+    return () => {
+      destroyed = true;
+      readyRef.current = false;
+      playerRef.current?.destroy();
+      playerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      const p = playerRef.current;
+      if (!p || !readyRef.current) return;
+      const dur = p.getDuration() || duration;
+      const cur = p.getCurrentTime() || 0;
+      if (dur > 0) {
+        setDuration(dur);
+        setPct(Math.min(1, Math.max(0, cur / dur)));
+      }
+    }, 450);
+    return () => window.clearInterval(id);
+  }, [playing, duration]);
+
+  useEffect(() => {
+    const p = playerRef.current;
+    if (!p || !readyRef.current) return;
+    p.setVolume(Math.round(volume * 100));
+    if (muted) p.mute();
+    else p.unMute();
   }, [volume, muted]);
 
   const togglePlay = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    if (el.paused) {
-      setError("");
-      el.volume = volume;
-      el.muted = muted;
-      el.play().catch(() =>
-        setError("Klik tombol play sekali lagi untuk memutar audio.")
-      );
+    const p = playerRef.current;
+    if (!p || !readyRef.current) {
+      pendingPlayRef.current = true;
+      setError("Loading music player...");
+      return;
+    }
+    setError("");
+    if (playing) {
+      p.pauseVideo();
     } else {
-      el.pause();
+      p.setVolume(Math.round(volume * 100));
+      if (!muted) p.unMute();
+      p.playVideo();
     }
   };
 
   const seek = (nextPct: number) => {
-    const el = audioRef.current;
-    if (!el || !Number.isFinite(el.duration)) return;
+    const p = playerRef.current;
+    if (!p || !readyRef.current) return;
+    const dur = p.getDuration() || duration;
+    if (!dur) return;
     const clamped = Math.min(1, Math.max(0, nextPct));
-    el.currentTime = clamped * el.duration;
+    p.seekTo(clamped * dur, true);
     setPct(clamped);
   };
 
@@ -158,17 +304,20 @@ export function MichaelMusicProvider({
     if (clamped > 0 && muted) {
       setMuted(false);
     }
-    if (audioRef.current) {
-      audioRef.current.volume = clamped;
-      if (clamped > 0) audioRef.current.muted = false;
+    const p = playerRef.current;
+    if (p && readyRef.current) {
+      p.setVolume(Math.round(clamped * 100));
+      if (clamped > 0) p.unMute();
     }
   };
 
   const toggleMute = () => {
     setMuted((prev) => {
       const next = !prev;
-      if (audioRef.current) {
-        audioRef.current.muted = next;
+      const p = playerRef.current;
+      if (p && readyRef.current) {
+        if (next) p.mute();
+        else p.unMute();
       }
       return next;
     });
@@ -190,32 +339,12 @@ export function MichaelMusicProvider({
       }}
     >
       {children}
-      <audio
-        ref={audioRef}
-        src="/about-you.mp3"
-        preload="metadata"
-        loop
-        onPlay={() => {
-          setPlaying(true);
-          setError("");
-        }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => {
-          setPlaying(false);
-          setPct(0);
-        }}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onTimeUpdate={(e) => {
-          const el = e.currentTarget;
-          if (el.duration) {
-            setPct(el.currentTime / el.duration);
-          }
-        }}
-        onError={() => {
-          setPlaying(false);
-          setError("File audio belum tersedia atau gagal diputar.");
-        }}
-      />
+      <div
+        className="pointer-events-none fixed -left-[9999px] -top-[9999px] h-1 w-1 opacity-0"
+        aria-hidden="true"
+      >
+        <div ref={ytContainerRef} />
+      </div>
     </MusicContext.Provider>
   );
 }

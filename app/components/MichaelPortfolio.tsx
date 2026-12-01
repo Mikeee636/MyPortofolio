@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   useMichaelMusic,
@@ -11,139 +12,7 @@ import {
 import { CloudShader } from "./MichaelCloudShader";
 import { CometCard } from "./MichaelCometCard";
 import { PROJECTS, type ProjectItem } from "../data/projects";
-
-/* ---------------- Certificate Data ---------------- */
-export interface CertificateItem {
-  id: string;
-  number: string;
-  issuer: string;
-  date: string;
-  title: string;
-  image: string;
-  color: "lavender" | "peach" | "blue";
-  description: string;
-  skills: string[];
-}
-
-export const CERTIFICATES_DATA: CertificateItem[] = [
-  {
-    id: "cert-001",
-    number: "01",
-    issuer: "MONGODB · SMARTBRIDGE",
-    date: "SEP 2026",
-    title: "MongoDB Node.js Developer Path",
-    image: "/assets/certificates/cert-001.png",
-    color: "lavender",
-    description:
-      "Sertifikasi jalur pengembang resmi dari MongoDB bersama SmartBridge yang mencakup perancangan skema NoSQL, integrasi driver Node.js, agregasi data tingkat lanjut, serta optimasi performa query pada aplikasi produksi.",
-    skills: ["MongoDB", "Node.js", "Aggregation Pipeline", "NoSQL Schema Design"],
-  },
-  {
-    id: "cert-002",
-    number: "02",
-    issuer: "LPPI · DIGDAYA",
-    date: "AUG 2026",
-    title: "Digdaya Practitioner Phase",
-    image: "/assets/certificates/cert-002.png",
-    color: "peach",
-    description:
-      "Sertifikasi tahap praktisi pada program LPPI Digdaya yang berfokus pada implementasi solusi teknologi finansial dan transformasi sistem digital berstandar industri.",
-    skills: ["Digital Transformation", "System Architecture", "FinTech Solutions", "Agile Delivery"],
-  },
-  {
-    id: "cert-003",
-    number: "03",
-    issuer: "FTI UNIVERSITAS TARUMANAGARA",
-    date: "DEC 2025",
-    title: "Lab Assistant — Statistics & Calculus",
-    image: "/assets/certificates/cert-003.png",
-    color: "blue",
-    description:
-      "Penghargaan dan sertifikat tugas sebagai Asisten Laboratorium Fakultas Teknologi Informasi Universitas Tarumanagara (UNTAR) untuk mata kuliah Statistika dan Kalkulus, membimbing praktikum serta evaluasi mahasiswa.",
-    skills: ["Statistics", "Calculus", "Academic Mentoring", "Data Analysis"],
-  },
-  {
-    id: "cert-004",
-    number: "04",
-    issuer: "BEM FTI UNTAR",
-    date: "JUN 2025",
-    title: "I/O Festival 2025 — Partnership & Management",
-    image: "/assets/certificates/cert-004.png",
-    color: "peach",
-    description:
-      "Sertifikat kepanitiaan nasional I/O Festival 2025 yang diselenggarakan oleh BEM FTI UNTAR pada divisi Partnership & Management, mengelola kolaborasi mitra industri, sponsor, dan operasional acara kompetisi teknologi.",
-    skills: ["Partnership Management", "Event Operations", "External Relations", "Team Leadership"],
-  },
-  {
-    id: "cert-005",
-    number: "05",
-    issuer: "IBM SKILLSBUILD",
-    date: "MAY 2026",
-    title: "Build an AI Agent",
-    image: "/assets/certificates/cert-005.png",
-    color: "lavender",
-    description:
-      "Sertifikasi kompetensi dari IBM SkillsBuild dalam merancang, membangun, dan mengintegrasikan AI Agent otonom menggunakan Large Language Models (LLM), prompt orchestration, dan reasoning workflows.",
-    skills: ["AI Agents", "LLM Orchestration", "Prompt Engineering", "IBM Cloud AI"],
-  },
-  {
-    id: "cert-006",
-    number: "06",
-    issuer: "MONGODB UNIVERSITY",
-    date: "SEP 2026",
-    title: "MongoDB Indexing Design Fundamentals",
-    image: "/assets/certificates/cert-006.png",
-    color: "blue",
-    description:
-      "Sertifikasi teknis MongoDB mengenai prinsip desain indexing (Single Field, Compound, Multikey, dan Text Index), analisis eksekusi query dengan explain plan, serta optimasi latensi database.",
-    skills: ["Database Indexing", "Query Optimization", "Compound Indexes", "Performance Tuning"],
-  },
-  {
-    id: "cert-007",
-    number: "07",
-    issuer: "IBM SKILLSBUILD",
-    date: "SEP 2026",
-    title: "Getting Started with Data",
-    image: "/assets/certificates/cert-007.png",
-    color: "peach",
-    description:
-      "Sertifikasi fondasi sains data dari IBM SkillsBuild yang meliputi siklus hidup pengolahan data, pembersihan data (data wrangling), analisis eksploratif, serta visualisasi insight berbasis data.",
-    skills: ["Data Science", "Data Cleaning", "Exploratory Analysis", "Data Visualization"],
-  },
-  {
-    id: "cert-008",
-    number: "08",
-    issuer: "MONGODB UNIVERSITY",
-    date: "SEP 2026",
-    title: "MongoDB Basics for Students",
-    image: "/assets/certificates/cert-008.png",
-    color: "lavender",
-    description:
-      "Sertifikasi fundamental MongoDB untuk mahasiswa yang mencakup konsep database berbasis dokumen (BSON/JSON), operasi CRUD, pemodelan data dasar, dan pengelolaan cluster di MongoDB Atlas.",
-    skills: ["MongoDB Atlas", "CRUD Operations", "Document Model", "Cloud Database"],
-  },
-];
-
-const ABOUT_STRENGTHS = [
-  {
-    number: "01",
-    icon: "◈",
-    title: "Universitas Tarumanagara",
-    text: "Mahasiswa aktif S1 Information Technology (Semester 5) dengan capaian IPK 3.30 / 4.00 serta Asisten Laboratorium Statistika & Kalkulus FTI UNTAR.",
-  },
-  {
-    number: "02",
-    icon: "✳",
-    title: "Full-Stack Web Craft",
-    text: "Membangun aplikasi web modern end-to-end dengan Laravel, Livewire, Next.js, React, TypeScript, Tailwind CSS, PostgreSQL (Supabase), dan MongoDB.",
-  },
-  {
-    number: "03",
-    icon: "⌘",
-    title: "System & Product Thinking",
-    text: "Merancang arsitektur bersih dan integrasi nyata—mulai dari payment gateway Midtrans, logistik Biteship, autentikasi JWT, hingga sistem POS pintar.",
-  },
-];
+import { CERTIFICATES_DATA, type CertificateItem } from "../data/certificates";
 
 /* ---------------- Hoverable Letter Helper ---------------- */
 function HoverLetters({ text }: { text: string }) {
@@ -415,8 +284,8 @@ function TapeRecorder() {
 
         <div className="recorder-center flex w-[186px] flex-col items-center self-stretch">
           <p className="mb-1 w-full text-center font-jetbrains-mono text-[11px] tracking-[-0.12px] text-[#070707]">
-            About You
-            <span className="recorder-artist">The 1975</span>
+            blue
+            <span className="recorder-artist">yung kai</span>
           </p>
 
           {/* Seek Progress Slider */}
@@ -697,113 +566,32 @@ function ContactCloudBackground({
 /* ---------------- Project Card Visual Mock & Screenshot Scene ---------------- */
 function ProjectVisualScene({
   project,
-  index,
 }: {
   project: ProjectItem;
   index: number;
 }) {
-  if (index === 0) {
-    // Featured wide window frame (Dapute)
-    return (
-      <div className="forma-window" aria-hidden="true">
-        <aside className="forma-sidebar">
-          <b className="mock-brand">
-            d<span>apute</span>
-          </b>
-          <span className="mock-nav active">◈ Signature Catalog</span>
-          <span className="mock-nav">▦ Hampers &amp; Bakery</span>
-          <span className="mock-nav">◷ Order Ledger</span>
-          <span className="mock-nav">✧ Biteship &amp; Midtrans</span>
-          <div className="mock-avatar">
-            MA <span>Artisan E-Commerce</span>
-          </div>
-        </aside>
-        <div className="forma-main !p-3">
-          <div className="mock-topline !pb-2">
-            <span>https://dapute.com — Laravel 13 · Livewire 3 · Supabase</span>
-            <span>⌕   ◉</span>
-          </div>
-          <div className="relative mt-2 h-[290px] w-full overflow-hidden rounded-lg border border-black/10 bg-[#f4fbf7]">
-            <img
-              src={project.previewImages[0]?.url || project.image}
-              alt={project.title}
-              className="h-full w-full object-cover object-top"
-            />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const mockupSrc =
+    project.slug === "dapute"
+      ? "/assets/projects/dapute/dapute-card-mockup.jpg"
+      : project.slug === "flexy"
+        ? "/assets/projects/flexy/flexy-card-mockup.jpg"
+        : project.slug === "payngo"
+          ? "/assets/projects/payngo/payngo-card-mockup.jpg"
+          : "/assets/projects/popmart/popmart-card-mockup.jpg";
 
-  if (index === 1) {
-    // Peach scene (Flexy Footwear)
-    return (
-      <div className="solace-scene" aria-hidden="true">
-        <span className="solace-word">
-          step into
-          <br />
-          <i>your style.</i>
-        </span>
-        <div
-          className="orbit-window"
-          style={{
-            background: "#0d0d10",
-            top: "86px",
-            left: "12%",
-            width: "82%",
-            padding: "12px",
-            transform: "rotate(4deg)",
-          }}
-        >
-          <div className="orbit-top !mb-2">
-            <b>FLEXY •</b>
-            <span>Footwear Archive &amp; Admin Console</span>
-            <i>MongoDB · JWT</i>
-          </div>
-          <div className="overflow-hidden rounded-lg border border-white/15">
-            <img
-              src={project.previewImages[0]?.url || project.image}
-              alt={project.title}
-              className="h-[195px] w-full object-cover object-top"
-            />
-          </div>
-        </div>
-        <span className="solace-spark">✳</span>
-      </div>
-    );
-  }
-
-  // Blue scene (Pay&Go POS)
   return (
-    <div
-      className="orbit-window"
+    <img
+      src={mockupSrc}
+      alt={`${project.title} preview`}
       aria-hidden="true"
-      style={{
-        background: "#13261b",
-        top: "78px",
-        left: "9%",
-        width: "84%",
-        padding: "14px",
-      }}
-    >
-      <div className="orbit-top !mb-2">
-        <b>◉ Pay&amp;Go</b>
-        <span>Smart POS &amp; Live QR Scanner</span>
-        <i>Laravel · POS</i>
-      </div>
-      <div className="overflow-hidden rounded-lg border border-white/15 bg-white">
-        <img
-          src={project.previewImages[1]?.url || project.previewImages[0]?.url || project.image}
-          alt={project.title}
-          className="h-[210px] w-full object-cover object-top"
-        />
-      </div>
-    </div>
+      className="absolute inset-0 h-full w-full object-cover object-center"
+    />
   );
 }
 
 /* ---------------- Main Portfolio Component ---------------- */
 export default function MichaelPortfolio() {
+  const router = useRouter();
   const { night, toggle: toggleTheme } = useMichaelTheme();
   const {
     playing,
@@ -855,10 +643,10 @@ export default function MichaelPortfolio() {
   );
   const [activePreviewIdx, setActivePreviewIdx] = useState(0);
 
-  // Certificate dialog state
-  const certDialogRef = useRef<HTMLDialogElement | null>(null);
-  const [selectedCert, setSelectedCert] = useState<CertificateItem>(
-    CERTIFICATES_DATA[0]
+  // Certificate folder & project card opening animation state
+  const [openingCertId, setOpeningCertId] = useState<string | null>(null);
+  const [openingProjectSlug, setOpeningProjectSlug] = useState<string | null>(
+    null
   );
 
   // Close mobile dialog on desktop resize
@@ -971,9 +759,26 @@ export default function MichaelPortfolio() {
     projectDialogRef.current?.showModal();
   };
 
-  const openCertModal = (cert: CertificateItem) => {
-    setSelectedCert(cert);
-    certDialogRef.current?.showModal();
+  const openCertPage = (cert: CertificateItem) => {
+    if (reduced) {
+      router.push(`/certificates/${cert.id}`);
+      return;
+    }
+    setOpeningCertId(cert.id);
+    window.setTimeout(() => {
+      router.push(`/certificates/${cert.id}`);
+    }, 240);
+  };
+
+  const openProjectPage = (proj: ProjectItem) => {
+    if (reduced) {
+      router.push(`/projects/${proj.slug}`);
+      return;
+    }
+    setOpeningProjectSlug(proj.slug);
+    window.setTimeout(() => {
+      router.push(`/projects/${proj.slug}`);
+    }, 280);
   };
 
   return (
@@ -1023,8 +828,8 @@ export default function MichaelPortfolio() {
                   className="relative block h-10 w-10 flex-shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-md transition-transform duration-200 hover:scale-105"
                 >
                   <img
-                    src="/assets/about-you-cover.jpg"
-                    alt="About You — The 1975"
+                    src="/assets/blue-cover.jpg"
+                    alt="blue — yung kai"
                     className="h-full w-full object-cover"
                   />
                 </button>
@@ -1056,10 +861,10 @@ export default function MichaelPortfolio() {
             >
               <div className="flex min-w-0 flex-col leading-tight">
                 <span className="truncate text-[13px] font-semibold tracking-tight text-white">
-                  About You
+                  blue
                 </span>
                 <span className="truncate text-[10.5px] text-white/65">
-                  The 1975
+                  yung kai
                 </span>
               </div>
 
@@ -1163,15 +968,15 @@ export default function MichaelPortfolio() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src="/assets/about-you-cover.jpg"
-                    alt="About You — The 1975"
+                    src="/assets/blue-cover.jpg"
+                    alt="blue — yung kai"
                     className="h-13 w-13 flex-shrink-0 rounded-2xl border border-white/15 object-cover shadow-lg"
                   />
                   <div className="min-w-0">
                     <p className="truncate text-[15px] font-semibold tracking-tight text-white">
-                      About You
+                      blue
                     </p>
-                    <p className="truncate text-xs text-white/65">The 1975</p>
+                    <p className="truncate text-xs text-white/65">yung kai</p>
                   </div>
                 </div>
 
@@ -1209,7 +1014,7 @@ export default function MichaelPortfolio() {
                 <div className="mt-1 flex justify-between font-jetbrains-mono text-[10px] text-white/60">
                   <span>{formatTime(pct * duration)}</span>
                   <span>
-                    -{formatTime(Math.max(0, (duration || 326) * (1 - pct)))}
+                    -{formatTime(Math.max(0, (duration || 214) * (1 - pct)))}
                   </span>
                 </div>
               </div>
@@ -1343,7 +1148,7 @@ export default function MichaelPortfolio() {
             type="button"
             onClick={togglePlay}
             aria-label="Play music"
-            title="About You — The 1975"
+            title="blue — yung kai"
             className="flex h-[34px] w-[34px] flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-[var(--c-navy,#0c1b42)]/0 text-white/75 shadow-[inset_0_1px_3px_rgba(0,0,0,0.10)] transition-transform hover:scale-[1.06] active:scale-[0.94]"
             style={{ background: "transparent" }}
           >
@@ -1611,7 +1416,7 @@ export default function MichaelPortfolio() {
                 <TapeRecorder />
               </div>
               <p className="hero-radio-note">
-                About You — The 1975 · A little music, while you explore.
+                blue — yung kai · A little music, while you explore.
               </p>
             </div>
           </div>
@@ -1651,9 +1456,6 @@ export default function MichaelPortfolio() {
                   Hi, I’m Michael <span aria-hidden="true">☺</span>
                 </figcaption>
               </figure>
-              <span className="about-photo-note">
-                a face behind the work <span aria-hidden="true">↗</span>
-              </span>
             </motion.div>
 
             <motion.div
@@ -1664,46 +1466,26 @@ export default function MichaelPortfolio() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <h2 id="about-title">
-                Michael Andre
+                Hi! I&apos;m
                 <br />
-                <span>Antoro.</span>
+                <span>Michael Andre Antoro</span>
               </h2>
               <p className="about-lead">
-                Mahasiswa aktif <strong>Semester 5</strong> Program Studi{" "}
-                <strong>Information Technology</strong> di{" "}
-                <strong>Universitas Tarumanagara (UNTAR)</strong> dengan
-                pencapaian akademik <strong>IPK 3.30 / 4.00</strong>.
+                An <strong>Informatics Engineering</strong> undergraduate at{" "}
+                <strong>Universitas Tarumanagara</strong> (2024 – Present)
+                passionate about <strong>web development</strong>,{" "}
+                <strong>web design</strong>, and{" "}
+                <strong>front-end engineering</strong>.
               </p>
               <p className="about-body">
-                Saya menggabungkan fondasi keilmuan teknologi informasi,
-                pemikiran produk, dan rekayasa perangkat lunak full-stack untuk
-                membangun aplikasi web yang terstruktur, estetis, dan siap
-                digunakan di dunia nyata—mulai dari platform e-commerce
-                terintegrasi payment gateway &amp; logistik hingga sistem Point
-                of Sale (POS) pintar.
+                I love designing and building websites, and have created several
+                web projects ranging from e-commerce platforms to smart POS
+                systems. Beyond coding, I also gained hands-on experience in
+                the Equipment &amp; Consumption (Logistics) division for FTI
+                Open House 2026, strengthening my responsibility, adaptability,
+                and teamwork.
               </p>
             </motion.div>
-          </div>
-
-          <div className="about-strengths">
-            {ABOUT_STRENGTHS.map((item, idx) => (
-              <motion.article
-                key={item.title}
-                initial={!reduced ? { opacity: 0, y: 18 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: 0.08 * idx }}
-              >
-                <div className="strength-top">
-                  <span className="strength-icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <span>{item.number}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </motion.article>
-            ))}
           </div>
         </div>
       </section>
@@ -1718,144 +1500,127 @@ export default function MichaelPortfolio() {
         <div className="work-inner">
           <header className="work-heading">
             <h2 id="cert-title">
-              Verified craft.
+              Verified
               <br />
-              <span>Continuous growth.</span>
+              <span>Certificates</span>
             </h2>
-            <div>
-              <p>
-                Sertifikasi kompetensi profesional, akademik, dan organisasi
-                <br className="hidden sm:block" /> selama menempuh studi
-                Information Technology di Universitas Tarumanagara.
-              </p>
-            </div>
           </header>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CERTIFICATES_DATA.map((cert, idx) => (
-              <motion.article
-                key={cert.id}
-                initial={!reduced ? { opacity: 0, y: 26 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
-              >
-                <CometCard rotateDepth={4} translateDepth={3}>
+          <div className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {CERTIFICATES_DATA.map((cert, idx) => {
+              const isOpening = openingCertId === cert.id;
+              const palette =
+                cert.color === "lavender"
+                  ? {
+                      tab: "#b8addb",
+                      back: "#d4cce9",
+                      front: "#e5e1f2",
+                      accent: "#7b6ea8",
+                      ink: "#231e33",
+                    }
+                  : cert.color === "peach"
+                  ? {
+                      tab: "#dfa98c",
+                      back: "#efc2a9",
+                      front: "#f7d8c5",
+                      accent: "#c47958",
+                      ink: "#302119",
+                    }
+                  : {
+                      tab: "#92b7d4",
+                      back: "#b1cde3",
+                      front: "#c7dcec",
+                      accent: "#4e7ea6",
+                      ink: "#162633",
+                    };
+
+              return (
+                <motion.article
+                  key={cert.id}
+                  initial={!reduced ? { opacity: 0, y: 26 } : false}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: (idx % 4) * 0.06 }}
+                >
                   <button
                     type="button"
-                    onClick={() => openCertModal(cert)}
-                    className={`project-preview ${cert.color} !h-[260px]`}
-                    aria-label={`View certificate ${cert.title}`}
+                    onClick={() => openCertPage(cert)}
+                    aria-label={`Buka sertifikat ${cert.title}`}
+                    className="group relative block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fc9073]"
                   >
-                    <div className="project-preview-top !top-4 !left-5 !right-5">
-                      <span>
-                        {cert.number} / {cert.issuer}
-                      </span>
-                      <span className="project-preview-badge">{cert.date}</span>
-                    </div>
-
-                    <div className="absolute inset-x-5 top-12 bottom-5 overflow-hidden rounded-xl border border-black/10 bg-white shadow-lg transition-transform duration-300 hover:scale-[1.02]">
-                      <img
-                        src={cert.image}
-                        alt={cert.title}
-                        className="h-full w-full object-contain p-1.5"
-                      />
-                    </div>
-
-                    <span
-                      className="project-open !bottom-3 !right-3 !h-9 !w-9 !text-lg"
-                      aria-hidden="true"
+                    {/* Classic Slanted Top-Left Folder Tab */}
+                    <div
+                      className="relative z-0 inline-flex h-6 min-w-[78px] items-center rounded-tl-xl pl-3.5 pr-6 font-jetbrains-mono text-[9.5px] font-semibold tracking-wider uppercase transition-transform duration-300 group-hover:-translate-y-0.5"
+                      style={{
+                        backgroundColor: palette.tab,
+                        color: palette.ink,
+                        clipPath:
+                          "polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%)",
+                      }}
                     >
-                      ↗
-                    </span>
-                  </button>
-                </CometCard>
+                      <span>{cert.number}</span>
+                    </div>
 
-                <div className="project-caption !items-start !pt-3.5">
-                  <div>
-                    <span className="project-category">
-                      {cert.issuer} · {cert.date}
-                    </span>
-                    <h3 className="!mt-1 !text-[18px] !leading-snug">
-                      <button
-                        type="button"
-                        onClick={() => openCertModal(cert)}
-                        className="text-left"
+                    {/* 3D Folder Body */}
+                    <div
+                      className="relative h-[238px] w-full rounded-2xl rounded-tl-none border-t border-white/55 shadow-[0_14px_32px_-16px_rgba(3,24,53,0.45)] transition-transform duration-300 group-hover:-translate-y-1"
+                      style={{
+                        backgroundColor: palette.back,
+                        perspective: "900px",
+                      }}
+                    >
+                      {/* Certificate Preview Sheet Inside Folder */}
+                      <div
+                        className={`absolute inset-x-3.5 top-3 bottom-11 overflow-hidden rounded-xl border border-black/10 bg-white shadow-md transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                          isOpening
+                            ? "-translate-y-8 scale-[1.04] rotate-[-1deg]"
+                            : "group-hover:-translate-y-4 group-hover:rotate-[-1deg]"
+                        }`}
                       >
-                        {cert.title} <span>↗</span>
-                      </button>
-                    </h3>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+                        <img
+                          src={cert.image}
+                          alt={cert.title}
+                          className="h-full w-full object-contain p-1.5"
+                        />
+                      </div>
+
+                      {/* Front Folder Flap with Centered Bottom Label Plate */}
+                      <div
+                        className={`absolute inset-x-0 bottom-0 z-10 flex h-[48%] flex-col items-center justify-end rounded-2xl border-t border-white/65 px-3.5 pt-2.5 pb-0 shadow-[0_-6px_18px_rgba(3,24,53,0.12)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isOpening
+                            ? "[transform:rotateX(-52deg)]"
+                            : "group-hover:[transform:rotateX(-20deg)]"
+                        }`}
+                        style={{
+                          backgroundColor: palette.front,
+                          color: palette.ink,
+                          transformOrigin: "bottom center",
+                        }}
+                      >
+                        {/* Centered Rounded-Top Label Plate (Inspired by Classic Folder Icon) */}
+                        <div
+                          className="flex h-[84%] w-[90%] flex-col items-center justify-center rounded-t-xl px-3.5 py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                          style={{
+                            backgroundColor: palette.accent,
+                            color: "#fff9f1",
+                          }}
+                        >
+                          <span className="mb-1.5 h-[2px] w-9 rounded-full bg-[#fff9f1]/45" />
+                          <span className="w-full truncate font-jetbrains-mono text-[8px] tracking-wider uppercase opacity-80">
+                            {cert.issuer}
+                          </span>
+                          <h3 className="mt-0.5 line-clamp-2 font-serif-display text-[15px] leading-snug tracking-tight">
+                            {cert.title}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
-
-        {/* Full-Screen Certificate Modal Dialog */}
-        <dialog
-          ref={certDialogRef}
-          className="project-dialog !fixed !inset-0 !m-0 !h-dvh !w-screen !max-h-none !max-w-none !rounded-none !p-0"
-          aria-labelledby="cert-dialog-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) certDialogRef.current?.close();
-          }}
-        >
-          <div className="relative flex min-h-dvh w-full flex-col justify-center px-6 py-10 sm:px-14 lg:px-20">
-            <button
-              className="dialog-close !fixed !top-6 !right-6 z-20 flex !h-11 !w-11 items-center justify-center transition hover:scale-105"
-              type="button"
-              onClick={() => certDialogRef.current?.close()}
-              aria-label="Close certificate details"
-            >
-              ×
-            </button>
-
-            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              {/* Left / Main: Full Uncropped Certificate Image */}
-              <div
-                className={`dialog-preview ${selectedCert.color} !h-auto flex items-center justify-center rounded-2xl p-4 sm:p-6 lg:col-span-7`}
-              >
-                <img
-                  src={selectedCert.image}
-                  alt={selectedCert.title}
-                  className="max-h-[74dvh] w-full rounded-xl object-contain shadow-xl"
-                />
-              </div>
-
-              {/* Right: Certificate Title, Description & Skills */}
-              <div className="flex flex-col justify-center lg:col-span-5">
-                <span className="project-category">
-                  CERTIFICATE {selectedCert.number} / {selectedCert.issuer} ·{" "}
-                  {selectedCert.date}
-                </span>
-                <h2
-                  id="cert-dialog-title"
-                  className="mt-2 font-serif-display text-3xl leading-tight sm:text-4xl"
-                >
-                  {selectedCert.title}
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed opacity-85 sm:text-base">
-                  {selectedCert.description}
-                </p>
-
-                <div className="dialog-role">
-                  <span>COMPETENCIES &amp; SKILLS</span>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {selectedCert.skills.map((sk) => (
-                      <span
-                        key={sk}
-                        className="rounded-full border border-current/20 px-3 py-1 font-jetbrains-mono text-[10px]"
-                      >
-                        {sk}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </dialog>
       </section>
 
       {/* ==================== SECTION 03: PROJECT (SELECTED WORK) ==================== */}
@@ -1868,55 +1633,57 @@ export default function MichaelPortfolio() {
         <div className="work-inner">
           <header className="work-heading">
             <h2 id="work-title">
-              Thoughtfully made.
+              Selected
               <br />
-              <span>Purposefully built.</span>
+              <span>Projects</span>
             </h2>
-            <div>
-              <p>
-                A little strategy, a lot of curiosity.
-                <br /> Turning complex ideas into web applications
-                <br className="hidden sm:block" /> that feel simple, useful, and
-                human.
-              </p>
-            </div>
           </header>
 
           <div className="work-grid">
             {PROJECTS.map((proj, idx) => {
               const colorClass =
-                idx === 0 ? "lavender" : idx === 1 ? "peach" : "blue";
+                idx === 0
+                  ? "lavender"
+                  : idx === 1
+                    ? "peach"
+                    : idx === 2
+                      ? "blue"
+                      : "lavender";
+
+              const isOpening = openingProjectSlug === proj.slug;
 
               return (
                 <motion.article
                   key={proj.id}
-                  className={idx === 0 ? "work-featured" : ""}
+                  className={isOpening ? "relative z-30" : ""}
                   initial={!reduced ? { opacity: 0, y: 32 } : false}
                   whileInView={{ opacity: 1, y: 0 }}
+                  animate={
+                    isOpening
+                      ? { scale: 1.07, opacity: 0.9 }
+                      : { scale: 1, opacity: 1 }
+                  }
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx === 2 ? 0.1 : 0 }}
+                  transition={
+                    isOpening
+                      ? { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+                      : { duration: 0.55, delay: idx === 2 ? 0.1 : 0 }
+                  }
                 >
                   <CometCard>
                     <button
                       type="button"
+                      onClick={() => openProjectPage(proj)}
                       className={`project-preview ${colorClass}`}
-                      onClick={() => openProjectModal(proj)}
                       aria-label={`Explore ${proj.title} project`}
                     >
-                      <div className="project-preview-top">
-                        <span>
-                          0{idx + 1} / {proj.title.toUpperCase()}
-                        </span>
-                        <span className="project-preview-badge">
-                          {proj.year}
-                        </span>
+                      <div
+                        className={`h-full w-full transition-transform duration-300 ease-out ${
+                          isOpening ? "scale-110" : "scale-100"
+                        }`}
+                      >
+                        <ProjectVisualScene project={proj} index={idx} />
                       </div>
-
-                      <ProjectVisualScene project={proj} index={idx} />
-
-                      <span className="project-open" aria-hidden="true">
-                        ↗
-                      </span>
                     </button>
                   </CometCard>
 
@@ -1925,9 +1692,9 @@ export default function MichaelPortfolio() {
                       <h3>
                         <button
                           type="button"
-                          onClick={() => openProjectModal(proj)}
+                          onClick={() => openProjectPage(proj)}
                         >
-                          {proj.title} <span>↗</span>
+                          {proj.title}
                         </button>
                       </h3>
                       <p>{proj.description}</p>
@@ -2127,7 +1894,7 @@ export default function MichaelPortfolio() {
                 </a>
 
                 <a
-                  href="/CV_Michael_Andre.pdf"
+                  href="/cv-michael-andre-antoro.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#fff9f1]/25 bg-[#fff9f1]/10 px-4 py-1.5 text-xs font-normal tracking-wide text-[#fff9f1] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#fff9f1]/60 hover:bg-[#fff9f1] hover:text-[#17201c]"
@@ -2151,7 +1918,7 @@ export default function MichaelPortfolio() {
                 </a>
 
                 <a
-                  href="mailto:michael.535240080@stu.untar.ac.id"
+                  href="mailto:michaelandre.work@gmail.com"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#fff9f1]/25 bg-[#fff9f1]/10 px-4 py-1.5 text-xs font-normal tracking-wide text-[#fff9f1] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#fff9f1]/60 hover:bg-[#fff9f1] hover:text-[#17201c]"
                 >
                   <svg
@@ -2168,6 +1935,46 @@ export default function MichaelPortfolio() {
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                   <span>Email</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/michael-andre-08613242a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#fff9f1]/25 bg-[#fff9f1]/10 px-4 py-1.5 text-xs font-normal tracking-wide text-[#fff9f1] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#fff9f1]/60 hover:bg-[#fff9f1] hover:text-[#17201c]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-3.5 w-3.5"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/andremicc_?dmpr=MTd0a3Bsb2dtbW5vcA=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#fff9f1]/25 bg-[#fff9f1]/10 px-4 py-1.5 text-xs font-normal tracking-wide text-[#fff9f1] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#fff9f1]/60 hover:bg-[#fff9f1] hover:text-[#17201c]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
                 </a>
               </div>
 
